@@ -1,0 +1,63 @@
+name: ChronosFlow CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.12', '3.13']
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: chronos
+          POSTGRES_PASSWORD: chronos
+          POSTGRES_DB: chronos_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U chronos -d chronos_test"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7.4-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 3s
+          --health-timeout 3s --health-retries 20
+    env:
+      CF_TEST_DATABASE_URL: postgresql+asyncpg://chronos:chronos@127.0.0.1:5432/chronos_test
+      CF_TEST_REDIS_URL: redis://127.0.0.1:6379/15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - run: pip install -r requirements-dev.lock
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m pytest --cov=backend --cov-report=term-missing --junitxml=test-results.xml
+      - run: node --check dashboard/app.js
+      - run: docker compose config --quiet
+      - run: docker build --target runtime -t chronosflow:ci .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.python-version }}
+          path: test-results.xml
+  compose-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements-dev.lock
+      - run: docker compose up --build --wait --wait-timeout 180
+      - run: python scripts/smoke.py --url http://127.0.0.1:8080
+      - run: docker compose logs --no-color
+        if: failure()
+      - run: docker compose down
+        if: always()

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1015">
+  <meta name="description" content="ChronosFlow live workflow and worker observability console">
+  <title>ChronosFlow — Control plane</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brandmark">C<span>↗</span></span>Chronos<span>Flow</span></a>
+    <div class="workspace"><span class="workspace-icon">CF</span><div>Local cluster<small>Development workspace</small></div></div>
+    <p class="nav-label">CONTROL PLANE</p>
+    <nav aria-label="Main navigation">
+      <a class="active" href="#overview"><span>◫</span> Overview</a>
+      <a href="#workflows"><span>⌘</span> Workflows <b id="workflow-count">0</b></a>
+      <a href="#workers"><span>▦</span> Worker fleet <b id="worker-count">0</b></a>
+      <a href="#dead-letters"><span>⊟</span> Dead letters <b id="dead-count">0</b></a>
+      <a href="#activity"><span>≋</span> Event stream</a>
+    </nav>
+    <div class="sidebar-foot"><div class="engine-badge"><span class="status-dot"></span> Durable by design</div><p>PostgreSQL + Redis<br>Fenced leases · At-least-once delivery</p><a href="/docs" target="_blank" rel="noopener">API reference ↗</a><span class="version">CHRONOSFLOW / v1.0</span></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar"><div><span class="crumb">Workspace</span><span class="slash">/</span><strong>Overview</strong></div><div class="topbar-actions"><span id="connection" class="connection waiting"><span class="status-dot"></span> Connecting</span><button class="icon-button" id="auth-button" aria-label="Configure API access">API access</button></div></header>
+    <main>
+      <section class="page-heading" id="overview"><div><p class="eyebrow">LIVE OBSERVABILITY</p><h1>Every task. Accounted for.</h1><p class="subtitle">Dispatch, observe, and recover your distributed workflows.</p></div><button class="primary" id="run-demo"><span>＋</span> Run demo workflow</button></section>
+      <div class="metrics" aria-label="Cluster metrics">
+        <article class="metric"><div class="metric-label">Completed tasks <span>✓</span></div><div class="metric-value" id="completed">0</div><p><span class="mint">Committed once</span> in the effect ledger</p></article>
+        <article class="metric"><div class="metric-label">Throughput <span>↗</span></div><div class="metric-value"><span id="throughput">0.00</span><small>jobs/s</small></div><p>Completions over the last 60 seconds</p></article>
+        <article class="metric"><div class="metric-label">Queue depth <span>≋</span></div><div class="metric-value" id="queue-depth">0</div><p><span id="running-count">0 running</span> · includes scheduled retries</p></article>
+        <article class="metric"><div class="metric-label">Recovered tasks <span>⟳</span></div><div class="metric-value" id="recoveries">0</div><p><span class="mint">Automatic</span> lease-based failover</p></article>
+      </div>
+      <div class="primary-grid">
+        <section class="panel workflow-panel" id="workflows">
+          <div class="panel-heading"><div><h2>Workflow execution</h2><p id="workflow-subtitle">Run a demo to watch the dependency graph resolve.</p></div><span class="badge" id="workflow-status">READY</span></div>
+          <div class="graph-wrap" id="graph"><div class="graph-empty"><div class="empty-symbol">⌘</div><h3>Your next workflow starts here</h3><p>Charge card → parallel inventory & invoice → email.<br>Four durable tasks. Three dependency stages.</p><button class="secondary" id="empty-demo">Run order pipeline</button></div></div>
+          <div class="workflow-footer"><span id="workflow-id">No workflow selected</span><span><i class="legend running"></i> Running <i class="legend succeeded"></i> Complete <i class="legend blocked"></i> Waiting</span></div>
+        </section>
+        <section class="panel latency-panel"><div class="panel-heading"><div><h2>Execution latency</h2><p>Successful attempts · rolling 5 minutes</p></div><span class="badge muted">LIVE</span></div><div class="percentiles"><div><span>p50</span><strong id="p50">—</strong></div><div><span>p95</span><strong id="p95">—</strong></div><div><span>p99</span><strong id="p99">—</strong></div></div><div class="chart"><svg viewBox="0 0 340 120" role="img" aria-label="Recent p95 execution latency"><path class="grid-line" d="M0 20H340 M0 60H340 M0 100H340"/><path id="spark-area" class="spark-area"/><path id="spark-line" class="spark-line"/></svg><div class="chart-caption"><span>Latest p95 samples</span><span id="sample-count">0 completed</span></div></div><p class="latency-note">Claim to result transition, including handler and lock wait. Queue wait and final commit I/O excluded.</p></section>
+      </div>
+      <section id="workers"><div class="section-heading"><div><h2>Worker fleet <span class="count-label" id="fleet-summary">Connecting</span></h2><p>Independent processes. Shared queue. Renewable leases.</p></div><span class="outline-tag">CHAOS ENGINEERING</span></div><div class="worker-grid" id="worker-grid"><div class="empty-inline">Waiting for worker heartbeats…</div></div></section>
+      <div class="secondary-grid">
+        <section class="panel" id="recent-runs"><div class="panel-heading"><div><h2>Recent workflows</h2><p>Select a run to inspect its task graph.</p></div><span class="badge muted" id="run-total">0 RUNS</span></div><div class="table-wrap"><table><thead><tr><th>Workflow</th><th>Status</th><th>Submitted</th></tr></thead><tbody id="runs-body"><tr><td colspan="3" class="table-empty">No workflows yet. Start with the demo above.</td></tr></tbody></table></div></section>
+        <section class="panel event-panel" id="activity"><div class="panel-heading"><div><h2>Event stream</h2><p>Durable state transitions, as they happen.</p></div><span class="stream-indicator"><span class="status-dot"></span> LIVE</span></div><div class="event-list" id="events" aria-label="Recent task events"><p class="empty-inline">Listening for activity…</p></div></section>
+      </div>
+      <section class="panel dlq-panel" id="dead-letters"><div class="panel-heading"><div><h2>Dead-letter queue <span class="count-label" id="dlq-total">0 tasks</span></h2><p>Inspect exhausted attempts. Replay a task and unblock its dependents.</p></div><button class="secondary" id="failure-demo">Create failure demo</button></div><div id="dlq-list"><div class="dlq-empty"><span>✓</span><div><strong>No dead letters</strong><p>Tasks that exhaust their retry budget will appear here.</p></div></div></div></section>
+      <footer class="page-footer"><span>ChronosFlow <b>·</b> Distributed workflow engine</span><span id="last-update">Awaiting first telemetry frame</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="auth-dialog"><form id="auth-form"><h2>API access</h2><p>Enter the shared token configured with CF_API_TOKEN. Leave blank for a local demo.</p><label for="api-token">Bearer token</label><input id="api-token" type="password" autocomplete="off" placeholder="Optional for local development"><p class="help">Kept only in memory for this page session.</p><div class="dialog-actions"><button type="button" class="secondary" id="auth-cancel">Cancel</button><button class="primary" type="submit">Connect</button></div></form></dialog>
+</body>
+</html>

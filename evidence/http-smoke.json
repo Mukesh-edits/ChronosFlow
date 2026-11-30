@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "sse": true,
+  "dag": true,
+  "dlq_replay": true,
+  "chaos": true,
+  "crashed_worker": "worker-2",
+  "recovery_worker": "worker-1",
+  "effects": 1
+}

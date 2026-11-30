@@ -1,0 +1,68 @@
+chronosflow/
+|-- .github/
+|   `-- workflows/
+|       `-- ci.yml
+|-- backend/
+|   |-- migrations/
+|   |   `-- 001_initial.sql
+|   |-- __init__.py
+|   |-- api.py
+|   |-- broker.py
+|   |-- config.py
+|   |-- coordinator.py
+|   |-- db.py
+|   |-- engine.py
+|   |-- handlers.py
+|   |-- logging_config.py
+|   |-- models.py
+|   |-- schemas.py
+|   |-- telemetry.py
+|   `-- worker.py
+|-- benchmarks/
+|   |-- load_test.py
+|   `-- results.json
+|-- dashboard/
+|   |-- app.js
+|   |-- favicon.svg
+|   |-- index.html
+|   |-- nginx.conf
+|   `-- styles.css
+|-- evidence/
+|   |-- final-checks.json
+|   |-- http-smoke.json
+|   |-- test-results.xml
+|   |-- VERIFICATION.md
+|   `-- windows-launcher-smoke.json
+|-- scripts/
+|   |-- init-test-db.sql
+|   |-- local.py
+|   |-- redis_vm.py
+|   |-- render_reports.py
+|   |-- smoke.py
+|   `-- windows_demo.py
+|-- tests/
+|   |-- __init__.py
+|   |-- conftest.py
+|   |-- test_api.py
+|   |-- test_chaos.py
+|   |-- test_engine.py
+|   |-- test_regressions.py
+|   `-- test_unit.py
+|-- .dockerignore
+|-- .env.example
+|-- .gitattributes
+|-- .gitignore
+|-- AGENTS.md
+|-- docker-compose.yml
+|-- Dockerfile
+|-- FILE_TREE.txt
+|-- LICENSE
+|-- Makefile
+|-- PORTFOLIO_KIT.md
+|-- pyproject.toml
+|-- README.md
+|-- requirements-dev.lock
+|-- requirements.lock
+`-- START_DOCKER.cmd
+
+56 deliverable files. Git metadata, caches and runtime data are excluded.

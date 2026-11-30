@@ -1,0 +1,75 @@
+{
+  "ruff": {
+    "status": "passed",
+    "output": "All checks passed!"
+  },
+  "format": {
+    "status": "passed",
+    "output": "30 files already formatted"
+  },
+  "javascript": {
+    "status": "passed",
+    "output": ""
+  },
+  "compose_config": {
+    "status": "passed",
+    "output": ""
+  },
+  "checked_at_utc": "2026-11-30T19:20:44.534226+00:00",
+  "junit": {
+    "tests": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "benchmark_audit": {
+    "samples": 1000,
+    "unique_workflows": 1000,
+    "all_percentiles_recomputed": true,
+    "summary": {
+      "jobs_requested": 1000,
+      "concurrency": 1000,
+      "handler_duration_ms": 20,
+      "completed": 1000,
+      "errors": 0,
+      "elapsed_seconds": 33.297,
+      "throughput_jobs_per_second": 30.03,
+      "execution_latency_ms": {
+        "p50": 48.89,
+        "p95": 103.72,
+        "p99": 132.47
+      },
+      "end_to_end_latency_ms": {
+        "p50": 30832.35,
+        "p95": 32238.65,
+        "p99": 32573.54
+      },
+      "submission_latency_ms": {
+        "p50": 16837.5,
+        "p95": 29374.5,
+        "p99": 30859.6
+      },
+      "duplicate_effects": 0,
+      "missing_effects": 0,
+      "retried_jobs": 0
+    }
+  },
+  "docker_boot": {
+    "status": "not_executed",
+    "reason": "Docker Engine named-pipe permission denied, including after full device restart",
+    "client_version": "29.10.1",
+    "last_attempt_utc": "2026-11-30T19:28:53.278647+00:00"
+  },
+  "hosted_ci": {
+    "status": "not_executed"
+  },
+  "temporary_service_ports_closed": [
+    8000,
+    8100,
+    55432,
+    56379,
+    56380,
+    50842,
+    50843
+  ]
+}

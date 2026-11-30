@@ -1,0 +1,113 @@
+name: chronosflow
+
+x-app: &app
+  build:
+    context: .
+    target: runtime
+  environment: &env
+    CF_DATABASE_URL: postgresql+asyncpg://chronos:${POSTGRES_PASSWORD:-chronos}@postgres:5432/chronos
+    CF_REDIS_URL: redis://redis:6379/0
+    CF_ENABLE_CHAOS: ${CF_ENABLE_CHAOS:-true}
+    CF_API_TOKEN: ${CF_API_TOKEN:-}
+    CF_WORKER_CONCURRENCY: ${CF_WORKER_CONCURRENCY:-4}
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 10s
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: chronos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chronos}
+      POSTGRES_DB: chronos
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chronos -d chronos"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  worker-1:
+    <<: *app
+    command: ["python", "-m", "backend.worker"]
+    environment:
+      <<: *env
+      CF_WORKER_ID: worker-1
+    restart: "no"
+
+  worker-2:
+    <<: *app
+    command: ["python", "-m", "backend.worker"]
+    environment:
+      <<: *env
+      CF_WORKER_ID: worker-2
+    restart: "no"
+
+  worker-3:
+    <<: *app
+    command: ["python", "-m", "backend.worker"]
+    environment:
+      <<: *env
+      CF_WORKER_ID: worker-3
+    restart: "no"
+
+  dashboard:
+    image: nginx:1.28-alpine
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8080}:80"
+    volumes:
+      - ./dashboard:/usr/share/nginx/html/assets:ro
+      - ./dashboard/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    environment:
+      CF_TEST_DATABASE_URL: postgresql+asyncpg://chronos:${POSTGRES_PASSWORD:-chronos}@postgres:5432/chronos_test
+      CF_TEST_REDIS_URL: redis://redis:6379/15
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  redis-data:

@@ -1,0 +1,58 @@
+# Verification record
+
+Verification was performed on 1 December 2026 in Asia/Kolkata (30 November UTC), using the source delivered in this repository.
+
+## Executed successfully
+
+- **57 automated tests passed, zero failures/errors/skips**, in the final full run. The machine-readable result is [test-results.xml](test-results.xml).
+- Unit checks cover DAG topology, request bounds, canonical fingerprints, jitter/backoff and safe configuration.
+- Integration checks use **real PostgreSQL 17.11 and Redis 8.0.4**. Every test owns a separate PostgreSQL schema and Redis key prefix. No SQLite or fake Redis substitutes were used.
+- Chaos tests launch real Python worker subprocesses and exercise both direct process kill and API-triggered `os._exit(137)`. They verify a different worker, a higher fence, one recovery, one success event and one committed effect.
+- Additional regressions cover broker authentication failure and outbox rollback, a lost Redis queue, pop-before-claim loss, multiple coordinators, clock-domain translation and heartbeat behavior under a held task lock.
+- The final 1,000-job / 1,000-concurrent-submission benchmark used three worker processes and twelve execution slots. All jobs completed with zero duplicate or missing effects; [results.json](../benchmarks/results.json) contains the final code's measurements, environment, definitions and every sample. README and portfolio tables are generated from this report.
+- HTTP/SSE smoke verification is recorded separately in [http-smoke.json](http-smoke.json). It exercises a real TCP listener, DAG ordering, exhausted retries, DLQ replay and worker crash/reassignment through the API.
+- The Windows fallback launcher started a fresh isolated PostgreSQL cluster, real Redis under QEMU, the API and three workers. Its separate [Windows launcher smoke result](windows-launcher-smoke.json) passed the same HTTP/SSE, DAG, DLQ and process-crash checks. Startup selected alternate database/broker ports when the initial test services occupied the preferred ports.
+- The delivered Redis image builder was also run without a prebuilt image, using cached upstream packages. The resulting initramfs booted successfully and answered a real Redis PING; the server reported version 8.0.4.
+- Browser verification exercised the real dashboard: Run demo workflow, Simulate Crash on a busy worker, failure demo and Retry from DLQ. Live telemetry updated correctly. The desktop layout and 390-pixel mobile viewport were inspected; the mobile document did not overflow its viewport. No browser console errors or warnings were observed during the checked session.
+- `ruff check .`, `ruff format --check .`, `node --check dashboard/app.js` and `docker compose config --quiet` passed.
+- Every pinned runtime dependency was successfully resolved and downloaded as a Linux x86-64 / CPython 3.13 wheel. Runtime dependencies also installed and ran on native CPython 3.13.5.
+
+## Coverage interpretation
+
+The final pytest run reported 82% aggregate backend statement coverage and 99% for the core engine. That report measures the pytest process; worker, handler and logging modules execute in separately launched subprocesses and are not instrumented by the parent coverage collector. Their zero parent-process coverage does not mean the subprocess chaos/retry tests were skipped. The JUnit assertions and HTTP smoke test are the evidence for their behavior.
+
+## Runtime environment
+
+- Windows 11 host, 8 logical CPUs, Python 3.13.5.
+- PostgreSQL 17.11 native Windows process, isolated task-owned data directory, 100 maximum connections and 128 MiB shared buffers; normal PostgreSQL durability settings retained.
+- Redis 8.0.4 from Alpine 3.22 packages, running under QEMU TCG with 2 virtual CPUs and 384 MiB RAM. The VM used an isolated in-memory filesystem and host-loopback port forwarding. Redis persistence was disabled for this test runtime; the shipped Compose configuration enables AOF.
+- API and three independent worker processes ran natively. API and test data used different databases; test schemas were removed after each test.
+- The final benchmark retained existing application data from prior verification. A live dashboard was connected. This is one local measurement, not a repeated statistical capacity study or a production SLO.
+
+Native Windows Redis builds were incompatible with the sandbox's process restrictions. The Linux Redis VM provided an actual Redis service without changing the application to use a mock backend. The user subsequently updated and restarted Docker Desktop; Docker CLI 29.10.1 was detected, but access to both configured Engine named pipes was denied by the sandbox. The permission tool could not represent a named-pipe path, so no pipe-access grant was available.
+
+## Remaining environment-specific validation
+
+**A complete `docker compose up --build` build and boot was not executed locally because Docker Engine named-pipe access was denied.** Compose's resolved configuration passed validation. The Dockerfiles and nginx configuration were reviewed, and Linux runtime dependencies resolved, but those checks do not replace a container boot. Both `desktop-linux` and `default` Docker contexts were attempted after the user updated and restarted Docker.
+
+The provided GitHub Actions pipeline includes a `compose-smoke` job that builds and boots the exact stack and runs `scripts/smoke.py` through nginx on port 8080. Hosted CI has not been run or published from this environment. Native Python 3.12 was not available; the CI matrix verifies Python 3.12 and 3.13 when the repository is pushed.
+
+After a full device restart, a further Docker version check still returned named-pipe permission denied from the agent session. No additional test suite or load run was repeated. Windows users can run `START_DOCKER.cmd` directly to build and start the stack outside that session; its container boot has not been observed here.
+
+No public deployment, GitHub repository or LinkedIn post was created. Database HA, provider-side payment idempotency and long-duration production reliability are outside the verified claims.
+
+## Recheck commands
+
+```sh
+ruff check .
+ruff format --check .
+node --check dashboard/app.js
+docker compose config --quiet
+docker compose up --build --wait --wait-timeout 180
+python scripts/smoke.py --url http://127.0.0.1:8080
+docker compose start worker-1 worker-2 worker-3
+docker compose --profile test run --build --rm tests
+python benchmarks/load_test.py --jobs 1000 --concurrency 1000
+```
+
+Smoke and load commands intentionally kill a worker. Restore the fleet between runs. To regenerate documentation, first create a host-side JUnit report with the native `CF_TEST_DATABASE_URL` / `CF_TEST_REDIS_URL` settings, then run `python scripts/render_reports.py`. It refuses to publish success text when recorded tests or benchmark checks failed.
