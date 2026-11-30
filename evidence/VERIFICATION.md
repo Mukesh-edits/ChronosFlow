@@ -31,13 +31,15 @@ The final pytest run reported 82% aggregate backend statement coverage and 99% f
 
 Native Windows Redis builds were incompatible with the sandbox's process restrictions. The Linux Redis VM provided an actual Redis service without changing the application to use a mock backend. The user subsequently updated and restarted Docker Desktop; Docker CLI 29.10.1 was detected, but access to both configured Engine named pipes was denied by the sandbox. The permission tool could not represent a named-pipe path, so no pipe-access grant was available.
 
-## Remaining environment-specific validation
+## Docker and UI follow-up
 
-**A complete `docker compose up --build` build and boot was not executed locally because Docker Engine named-pipe access was denied.** Compose's resolved configuration passed validation. The Dockerfiles and nginx configuration were reviewed, and Linux runtime dependencies resolved, but those checks do not replace a container boot. Both `desktop-linux` and `default` Docker contexts were attempted after the user updated and restarted Docker.
+The user subsequently ran `START_DOCKER.cmd` directly on the host. Port 8080 was occupied by Jenkins, so ChronosFlow's default dashboard port was moved to 8081. The API also mounts the dashboard source read-only, so subsequent UI edits appear without rebuilding the application image.
 
-The provided GitHub Actions pipeline includes a `compose-smoke` job that builds and boots the exact stack and runs `scripts/smoke.py` through nginx on port 8080. Hosted CI has not been run or published from this environment. Native Python 3.12 was not available; the CI matrix verifies Python 3.12 and 3.13 when the repository is pushed.
+The user-started stack was verified through nginx at `http://127.0.0.1:8081/`: Tabler assets loaded, live SSE showed three online workers, and a browser-submitted e-commerce DAG completed all four tasks. Desktop layout, a 390-pixel viewport and the API access dialog were checked. The mobile document width was 375 pixels, with 16-pixel body text and no horizontal page overflow. No console errors or warnings were observed. Details are recorded in [ui-verification.json](ui-verification.json).
 
-After a full device restart, a further Docker version check still returned named-pipe permission denied from the agent session. No additional test suite or load run was repeated. Windows users can run `START_DOCKER.cmd` directly to build and start the stack outside that session; its container boot has not been observed here.
+The agent's Docker CLI still receives named-pipe permission denied. The host-side build was initiated by the user; build logs were not collected. The complete 57-test suite, DLQ/chaos smoke tests and 1,000-job benchmark above were run in the native environment, not repeated in containers for this UI-only update. Only one normal demo workflow was submitted during this follow-up.
+
+The provided GitHub Actions pipeline includes a Compose build/boot and HTTP/SSE/DLQ/chaos smoke job through nginx on port 8081. Hosted CI has not been run or published from this environment. Python 3.12 remains covered by the configured CI matrix, rather than a local run.
 
 No public deployment, GitHub repository or LinkedIn post was created. Database HA, provider-side payment idempotency and long-duration production reliability are outside the verified claims.
 
@@ -49,7 +51,7 @@ ruff format --check .
 node --check dashboard/app.js
 docker compose config --quiet
 docker compose up --build --wait --wait-timeout 180
-python scripts/smoke.py --url http://127.0.0.1:8080
+python scripts/smoke.py --url http://127.0.0.1:8081
 docker compose start worker-1 worker-2 worker-3
 docker compose --profile test run --build --rm tests
 python benchmarks/load_test.py --jobs 1000 --concurrency 1000

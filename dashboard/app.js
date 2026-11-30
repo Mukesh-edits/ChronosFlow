@@ -6,7 +6,7 @@ const el = (tag, className, text) => { const node = document.createElement(tag);
 const number = (n) => Number(n || 0).toLocaleString();
 const time = (date) => new Date(date).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false});
 let toastTimer;
-function toast(message, error = false) { $("toast").textContent = message; $("toast").className = `toast${error ? " error" : ""}`; $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("toast").hidden = true; }, 6000); }
+function toast(message, error = false) { $("toast").textContent = message; $("toast").className = `cf-toast${error ? " error" : ""}`; $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("toast").hidden = true; }, 6000); }
 async function api(path, options = {}) {
   const response = await fetch(path, {...options, headers: {...(state.token ? {Authorization: `Bearer ${state.token}`} : {}), ...options.headers}});
   if (!response.ok) { let message = `Request failed (${response.status})`; try { const data = await response.json(); message = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail); } catch { /* A gateway can return a non-JSON error body. */ } throw new Error(message); }
@@ -107,7 +107,7 @@ function renderDLQ(data) {
   $("dead-count").textContent = count; $("dlq-total").textContent = `${count} task${count === 1 ? "" : "s"}`;
   if (!data.dlq.length) { const empty = el("div", "dlq-empty"), info = el("div"); info.append(el("strong", "", "No dead letters"), el("p", "", "Tasks that exhaust their retry budget will appear here.")); empty.append(el("span", "", "✓"), info); $("dlq-list").replaceChildren(empty); return; }
   $("dlq-list").replaceChildren(...data.dlq.map(task => {
-    const row = el("div", "dead-row"), info = el("div"), button = el("button", "secondary", "Retry from DLQ");
+    const row = el("div", "dead-row"), info = el("div"), button = el("button", "btn secondary", "Retry from DLQ");
     info.append(el("h3", "", names[task.name] || task.name), el("p", "", task.error), el("small", "", `${task.attempt} attempts · task ${task.id.slice(0, 13)} · fence ${task.fence}`));
     button.addEventListener("click", () => action(button, async () => { const result = await api(`/api/dlq/${task.id}/retry`, {method: "POST"}); state.selected = result.workflow_id; toast("Task replayed with a new retry budget. Dependent tasks can resume."); }));
     row.append(info, button); return row;

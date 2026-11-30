@@ -1,0 +1,10 @@
+ChronosFlow dashboard uses Tabler Core 1.7.5, an MIT-licensed UI kit.
+Project: https://github.com/tabler/tabler
+Template: https://tabler.io/admin-template
+Compiled CSS: dashboard/vendor/tabler/tabler.min.css
+Copyright notice and full license: dashboard/vendor/tabler/LICENSE
+Download provenance and SHA-256: dashboard/vendor/tabler/source.json
+
+ChronosFlow's theme, layout adaptation, SVG symbols and live workflow integration
+are maintained in dashboard/index.html, styles.css, theme.css and app.js.
+No paid template assets or third-party sample metrics are included.

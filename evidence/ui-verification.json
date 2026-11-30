@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-11-30T19:46:19.615514+00:00",
+  "url": "http://127.0.0.1:8081/",
+  "runtime": "Docker stack started by user through START_DOCKER.cmd",
+  "template": "Tabler Core 1.7.5, MIT, vendored locally",
+  "search": "https://www.google.com/search?q=Tabler+dark+dashboard+template+open+source",
+  "checks": {
+    "desktop_visual": "passed",
+    "live_sse": "passed",
+    "online_workers": 3,
+    "demo_workflow": "succeeded",
+    "workflow_id_prefix": "5b657426-2add",
+    "completed_tasks": 4,
+    "api_dialog_open_close": "passed",
+    "mobile_viewport_width": 390,
+    "mobile_document_width": 375,
+    "mobile_body_font_px": 16,
+    "mobile_heading_font_px": 30,
+    "page_horizontal_overflow": false,
+    "console_errors_or_warnings": [],
+    "javascript_syntax": "passed",
+    "compose_configuration": "passed"
+  },
+  "scope": "One normal UI demo; no repeated load test or full integration suite."
+}

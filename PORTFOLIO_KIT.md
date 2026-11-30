@@ -12,7 +12,7 @@ Each bullet includes the situation/task, engineering action and measured result.
 
 ## 45-second LinkedIn demo script
 
-Before recording: run `docker compose up --build`, open localhost:8080, and restore any previously crashed workers. Keep three live workers visible. Run the failure demo beforehand if you want an immediately available DLQ item near the end of the video. The built-in handlers only write local ledger records.
+Before recording: run `docker compose up --build`, open localhost:8081, and restore any previously crashed workers. Keep three live workers visible. Run the failure demo beforehand if you want an immediately available DLQ item near the end of the video. The built-in handlers only write local ledger records.
 
 | Time | On screen | Narration |
 |---|---|---|
@@ -66,7 +66,7 @@ It launches separate OS processes, waits until the victim owns a real task, and 
 
 **10. What would you change before deploying this for a company?**
 
-Define the workload and SLO, profile admission/SQL contention, and capacity-test native Linux with persistence enabled. Add business-specific provider adapters, tenant isolation and authorization, quotas, database HA and backups, retention/partitioning, secret rotation and alerting. Disable public chaos access and terminate TLS. Run the provided Compose build/smoke workflow on the target host; Docker Engine named-pipe permissions blocked local container boot in the development sandbox.
+Define the workload and SLO, profile admission/SQL contention, and capacity-test native Linux with persistence enabled. Add business-specific provider adapters, tenant isolation and authorization, quotas, database HA and backups, retention/partitioning, secret rotation and alerting. Disable public chaos access and terminate TLS. Run the provided Compose build/smoke workflow on the target host; The user-started Docker stack passed a live dashboard/DAG check; the full test suite and benchmark evidence were collected in the documented native environment.
 
 ## Measured evidence for interviews
 
@@ -83,4 +83,4 @@ Define the workload and SLO, profile admission/SQL contention, and capacity-test
 | Duplicate / missing durable effects | **0 / 0** |
 | Automated tests | **57 passed; 0 failures** |
 
-Source: [benchmarks/results.json](benchmarks/results.json), [JUnit results](evidence/test-results.xml), and [verification notes](evidence/VERIFICATION.md). The shipped Docker/CI configuration has been statically checked; hosted CI results appear only after you push the repository to your account.
+Source: [benchmarks/results.json](benchmarks/results.json), [JUnit results](evidence/test-results.xml), and [verification notes](evidence/VERIFICATION.md). The Docker stack was started by the user and verified through its live dashboard; the full suite and benchmark remain native-run evidence. Hosted CI results appear only after you push the repository to your account.

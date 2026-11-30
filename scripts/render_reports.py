@@ -59,7 +59,7 @@ docker compose up --build
 
 On Windows, double-click **START_DOCKER.cmd** to build the stack, wait for readiness and open the dashboard. Run it directly from Explorer or your own terminal if an agent sandbox cannot access Docker's named pipe.
 
-Open **[the dashboard](http://localhost:8080)** or **[the API reference](http://localhost:8000/docs)**. The stack starts PostgreSQL, Redis, the API/coordinator, **three separate worker containers**, and an nginx dashboard. No Node build or hosted account is required.
+Open **[the dashboard](http://localhost:8081)** or **[the API reference](http://localhost:8000/docs)**. The stack starts PostgreSQL, Redis, the API/coordinator, **three separate worker containers**, and an nginx dashboard. No Node build or hosted account is required.
 
 1. Click **Run demo workflow**. A payment task releases inventory and invoice tasks in parallel; email waits for both.
 2. While a worker shows an active slot, click **Simulate Crash**. The worker performs `os._exit(137)` without cleanup. Its lease expires, another worker retries the task, and the recovery counter increments.
@@ -80,6 +80,8 @@ Workers deliberately stay down after a chaos crash in the demo, making reassignm
 - Bounded retries, an inspectable DLQ, replay with a new retry budget, and dependency cancellation/restoration.
 - SSE telemetry: fleet heartbeats, queue depth, recent transitions, rolling execution quantiles, throughput and recovery counts.
 - Versioned SQL migrations, graceful shutdown, structured worker logs, readiness checks, bounded request bodies, optional bearer authentication and same-origin mutation checks.
+
+The dashboard uses the MIT-licensed [Tabler](https://tabler.io/admin-template) 1.7.5 UI kit with a custom dark operations theme. Assets are vendored locally; attribution and provenance are in `THIRD_PARTY_NOTICES.txt` and `dashboard/vendor/tabler/`.
 
 ## System architecture
 
@@ -140,7 +142,7 @@ python -m pytest --junitxml=evidence/test-results.xml
 python scripts/render_reports.py
 ```
 
-The benchmark kills one worker. Restore it before another benchmark. The source is suitable for Linux containers, but Docker Engine named-pipe access was denied in the verification sandbox: **Compose syntax and Linux dependency availability were checked; a complete container build/boot was not executed locally.** [Verification details](evidence/VERIFICATION.md) separate completed checks from that remaining infrastructure check. CI builds the runtime image on Linux.
+The benchmark kills one worker. Restore it before another benchmark. The user started the Docker stack with the supplied launcher. A browser check through nginx on port 8081 verified the updated dashboard, live SSE, three online workers and a successful four-task DAG. The agent still cannot access Docker Engine named pipes, so build logs and a complete container test-suite run were not collected. [Verification details](evidence/VERIFICATION.md) distinguish this Docker UI check from the native test and benchmark runs. CI also builds the runtime image on Linux.
 
 ## Run without Docker
 
@@ -235,7 +237,7 @@ Each bullet includes the situation/task, engineering action and measured result.
 
 ## 45-second LinkedIn demo script
 
-Before recording: run `docker compose up --build`, open localhost:8080, and restore any previously crashed workers. Keep three live workers visible. Run the failure demo beforehand if you want an immediately available DLQ item near the end of the video. The built-in handlers only write local ledger records.
+Before recording: run `docker compose up --build`, open localhost:8081, and restore any previously crashed workers. Keep three live workers visible. Run the failure demo beforehand if you want an immediately available DLQ item near the end of the video. The built-in handlers only write local ledger records.
 
 | Time | On screen | Narration |
 |---|---|---|
@@ -289,13 +291,13 @@ It launches separate OS processes, waits until the victim owns a real task, and 
 
 **10. What would you change before deploying this for a company?**
 
-Define the workload and SLO, profile admission/SQL contention, and capacity-test native Linux with persistence enabled. Add business-specific provider adapters, tenant isolation and authorization, quotas, database HA and backups, retention/partitioning, secret rotation and alerting. Disable public chaos access and terminate TLS. Run the provided Compose build/smoke workflow on the target host; Docker Engine named-pipe permissions blocked local container boot in the development sandbox.
+Define the workload and SLO, profile admission/SQL contention, and capacity-test native Linux with persistence enabled. Add business-specific provider adapters, tenant isolation and authorization, quotas, database HA and backups, retention/partitioning, secret rotation and alerting. Disable public chaos access and terminate TLS. Run the provided Compose build/smoke workflow on the target host; The user-started Docker stack passed a live dashboard/DAG check; the full test suite and benchmark evidence were collected in the documented native environment.
 
 ## Measured evidence for interviews
 
 {table}
 
-Source: [benchmarks/results.json](benchmarks/results.json), [JUnit results](evidence/test-results.xml), and [verification notes](evidence/VERIFICATION.md). The shipped Docker/CI configuration has been statically checked; hosted CI results appear only after you push the repository to your account.
+Source: [benchmarks/results.json](benchmarks/results.json), [JUnit results](evidence/test-results.xml), and [verification notes](evidence/VERIFICATION.md). The Docker stack was started by the user and verified through its live dashboard; the full suite and benchmark remain native-run evidence. Hosted CI results appear only after you push the repository to your account.
 """
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
     (ROOT / "PORTFOLIO_KIT.md").write_text(portfolio, encoding="utf-8")

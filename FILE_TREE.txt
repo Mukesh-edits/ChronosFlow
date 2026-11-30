@@ -22,15 +22,22 @@ chronosflow/
 |   |-- load_test.py
 |   `-- results.json
 |-- dashboard/
+|   |-- vendor/
+|   |   `-- tabler/
+|   |       |-- LICENSE
+|   |       |-- source.json
+|   |       `-- tabler.min.css
 |   |-- app.js
 |   |-- favicon.svg
 |   |-- index.html
 |   |-- nginx.conf
-|   `-- styles.css
+|   |-- styles.css
+|   `-- theme.css
 |-- evidence/
 |   |-- final-checks.json
 |   |-- http-smoke.json
 |   |-- test-results.xml
+|   |-- ui-verification.json
 |   |-- VERIFICATION.md
 |   `-- windows-launcher-smoke.json
 |-- scripts/
@@ -63,6 +70,7 @@ chronosflow/
 |-- README.md
 |-- requirements-dev.lock
 |-- requirements.lock
-`-- START_DOCKER.cmd
+|-- START_DOCKER.cmd
+`-- THIRD_PARTY_NOTICES.txt
 
-56 deliverable files. Git metadata, caches and runtime data are excluded.
+62 deliverable files. Git metadata, caches and runtime data are excluded.
