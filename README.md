@@ -178,7 +178,7 @@ On PowerShell use `$env:CF_TEST_DATABASE_URL='...'` and `$env:CF_TEST_REDIS_URL=
 
 The suite exercises concurrent duplicate submission, atomic claims, competing completions, fan-out/fan-in, stale fences, lease expiry, non-resurrection, multiple coordinators, exponential retry budgets, real broker authentication failure, Redis queue loss, DLQ replay, validation, HTTP auth and request limits. Chaos tests launch real subprocesses, kill a task-owning worker with both OS kill and the HTTP chaos control, and assert that a different process completes exactly one durable effect. The JUnit evidence contains **57 passing tests**.
 
-GitHub Actions runs lint, formatting, unit/integration/chaos tests against PostgreSQL and Redis on Python 3.12 and 3.13, checks JavaScript and Compose syntax, builds the runtime Docker image, and boots Compose for an HTTP/SSE/DLQ/chaos smoke test through nginx. The pipeline is configured; a hosted GitHub run requires pushing this repository.
+GitHub Actions runs lint, formatting, unit/integration/chaos tests against PostgreSQL and Redis on Python 3.12 and 3.13, checks JavaScript and Compose syntax, builds the runtime Docker image, and boots Compose for an HTTP/SSE/DLQ/chaos smoke test through nginx. The [first hosted run](https://github.com/Mukesh-edits/ChronosFlow/actions/runs/46581135759) passed all three jobs: Python 3.12, Python 3.13 and the Docker Compose smoke check.
 
 ## Architecture Decisions & Trade-offs
 

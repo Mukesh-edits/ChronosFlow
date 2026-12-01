@@ -72,5 +72,22 @@
     56380,
     50842,
     50843
-  ]
+  ],
+  "publication_follow_up": {
+    "hosted_ci": {
+      "status": "success",
+      "url": "https://github.com/Mukesh-edits/ChronosFlow/actions/runs/46581135759",
+      "source_commit": "de5c2baffaf5be7757ba86caf5a386338ceb2d46",
+      "jobs": {
+        "verify (3.12)": "success",
+        "verify (3.13)": "success",
+        "compose-smoke": "success"
+      },
+      "duration_seconds": 86,
+      "warnings": "GitHub noted legacy Node.js 20 action declarations; the runner used Node.js 24 and all jobs succeeded."
+    },
+    "repository": "https://github.com/Mukesh-edits/ChronosFlow",
+    "linkedin": "https://www.linkedin.com/posts/mukesh-kumar-35b04b344_distributedsystems-python-backenddevelopment-share-7533501009877352448-xD4y/",
+    "scope": "Documentation and screenshot publication; no additional local load test."
+  }
 }

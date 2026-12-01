@@ -12,11 +12,7 @@
   "source_credentials_scan": "No credential-like values found in tracked files",
   "runtime_assets_and_env_excluded": true,
   "scope": "Existing evidence audited; full suite and load test not repeated",
-  "pending": [
-    "Push source and documentation",
-    "Verify hosted CI",
-    "Publish LinkedIn post"
-  ],
+  "pending": [],
   "repository": "https://github.com/Mukesh-edits/ChronosFlow",
   "repository_created": true,
   "screenshot_check": {
@@ -32,5 +28,26 @@
   "collaborator_invitation": {
     "status": "sent_pending_acceptance",
     "account": "Monish-kumar-G-21"
+  },
+  "published_at_utc": "2026-12-01T12:08:03.400521+00:00",
+  "source_pushed": true,
+  "github_profile_pinned": true,
+  "hosted_ci": {
+    "status": "success",
+    "url": "https://github.com/Mukesh-edits/ChronosFlow/actions/runs/46581135759",
+    "source_commit": "de5c2baffaf5be7757ba86caf5a386338ceb2d46",
+    "jobs": {
+      "verify (3.12)": "success",
+      "verify (3.13)": "success",
+      "compose-smoke": "success"
+    },
+    "duration_seconds": 86,
+    "warnings": "GitHub noted legacy Node.js 20 action declarations; the runner used Node.js 24 and all jobs succeeded."
+  },
+  "linkedin": {
+    "url": "https://www.linkedin.com/posts/mukesh-kumar-35b04b344_distributedsystems-python-backenddevelopment-share-7533501009877352448-xD4y/",
+    "published": true,
+    "dashboard_image_attached": true,
+    "featured_on_profile": true
   }
 }

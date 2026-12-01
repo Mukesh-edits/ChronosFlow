@@ -207,7 +207,7 @@ On PowerShell use `$env:CF_TEST_DATABASE_URL='...'` and `$env:CF_TEST_REDIS_URL=
 
 The suite exercises concurrent duplicate submission, atomic claims, competing completions, fan-out/fan-in, stale fences, lease expiry, non-resurrection, multiple coordinators, exponential retry budgets, real broker authentication failure, Redis queue loss, DLQ replay, validation, HTTP auth and request limits. Chaos tests launch real subprocesses, kill a task-owning worker with both OS kill and the HTTP chaos control, and assert that a different process completes exactly one durable effect. The JUnit evidence contains **{tests} passing tests**.
 
-GitHub Actions runs lint, formatting, unit/integration/chaos tests against PostgreSQL and Redis on Python 3.12 and 3.13, checks JavaScript and Compose syntax, builds the runtime Docker image, and boots Compose for an HTTP/SSE/DLQ/chaos smoke test through nginx. The pipeline is configured; a hosted GitHub run requires pushing this repository.
+GitHub Actions runs lint, formatting, unit/integration/chaos tests against PostgreSQL and Redis on Python 3.12 and 3.13, checks JavaScript and Compose syntax, builds the runtime Docker image, and boots Compose for an HTTP/SSE/DLQ/chaos smoke test through nginx. The [first hosted run](https://github.com/Mukesh-edits/ChronosFlow/actions/runs/46581135759) passed all three jobs: Python 3.12, Python 3.13 and the Docker Compose smoke check.
 
 ## Architecture Decisions & Trade-offs
 
@@ -262,7 +262,7 @@ Before recording: run `docker compose up --build`, open localhost:8081, and rest
 | 31–38 sec | Show an existing DLQ item; click **Retry from DLQ**. | “Repeated failures exhaust a bounded retry budget. Replay resumes the dependent steps.” |
 | 38–45 sec | Show the README benchmark table, including environment and both latency rows. | “I measured {summary["completed"]:,} jobs at {summary["throughput_jobs_per_second"]:.2f} jobs per second and {failover["recovery_ms"] / 1000:.2f}-second failover. The repository includes {tests} passing tests and the raw measurements.” |
 
-Suggested caption: “Built ChronosFlow to study failure boundaries in distributed systems: DAG scheduling, transactional outbox, fenced leases, idempotent commits and live chaos observability. Includes reproducible local benchmarks and real process-kill tests.” Attach your own repository URL when you publish; no repository or social post has been published by this project setup.
+Suggested caption: “Built ChronosFlow to study failure boundaries in distributed systems: DAG scheduling, transactional outbox, fenced leases, idempotent commits and live chaos observability. Includes reproducible local benchmarks and real process-kill tests.” Published: [GitHub repository](https://github.com/Mukesh-edits/ChronosFlow) · [LinkedIn announcement](https://www.linkedin.com/posts/mukesh-kumar-35b04b344_distributedsystems-python-backenddevelopment-share-7533501009877352448-xD4y/). The repository is pinned on the maintainer's GitHub profile and the announcement is featured on LinkedIn.
 
 ## Ten technical interview questions
 
@@ -310,7 +310,7 @@ Define the workload and SLO, profile admission/SQL contention, and capacity-test
 
 {table}
 
-Source: [benchmarks/results.json](benchmarks/results.json), [JUnit results](evidence/test-results.xml), and [verification notes](evidence/VERIFICATION.md). The Docker stack was started by the user and verified through its live dashboard; the full suite and benchmark remain native-run evidence. Hosted CI results appear only after you push the repository to your account.
+Source: [benchmarks/results.json](benchmarks/results.json), [JUnit results](evidence/test-results.xml), and [verification notes](evidence/VERIFICATION.md). The Docker stack was started by the user and verified through its live dashboard; the full suite and benchmark remain native-run evidence. The [hosted CI run](https://github.com/Mukesh-edits/ChronosFlow/actions/runs/46581135759) passed the Python 3.12/3.13 test matrix and the Docker Compose smoke job.
 """
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
     (ROOT / "PORTFOLIO_KIT.md").write_text(portfolio, encoding="utf-8")

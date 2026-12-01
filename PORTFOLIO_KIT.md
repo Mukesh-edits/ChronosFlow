@@ -24,7 +24,7 @@ Before recording: run `docker compose up --build`, open localhost:8081, and rest
 | 31–38 sec | Show an existing DLQ item; click **Retry from DLQ**. | “Repeated failures exhaust a bounded retry budget. Replay resumes the dependent steps.” |
 | 38–45 sec | Show the README benchmark table, including environment and both latency rows. | “I measured 1,000 jobs at 30.03 jobs per second and 5.52-second failover. The repository includes 57 passing tests and the raw measurements.” |
 
-Suggested caption: “Built ChronosFlow to study failure boundaries in distributed systems: DAG scheduling, transactional outbox, fenced leases, idempotent commits and live chaos observability. Includes reproducible local benchmarks and real process-kill tests.” Attach your own repository URL when you publish; no repository or social post has been published by this project setup.
+Suggested caption: “Built ChronosFlow to study failure boundaries in distributed systems: DAG scheduling, transactional outbox, fenced leases, idempotent commits and live chaos observability. Includes reproducible local benchmarks and real process-kill tests.” Published: [GitHub repository](https://github.com/Mukesh-edits/ChronosFlow) · [LinkedIn announcement](https://www.linkedin.com/posts/mukesh-kumar-35b04b344_distributedsystems-python-backenddevelopment-share-7533501009877352448-xD4y/). The repository is pinned on the maintainer's GitHub profile and the announcement is featured on LinkedIn.
 
 ## Ten technical interview questions
 
@@ -83,4 +83,4 @@ Define the workload and SLO, profile admission/SQL contention, and capacity-test
 | Duplicate / missing durable effects | **0 / 0** |
 | Automated tests | **57 passed; 0 failures** |
 
-Source: [benchmarks/results.json](benchmarks/results.json), [JUnit results](evidence/test-results.xml), and [verification notes](evidence/VERIFICATION.md). The Docker stack was started by the user and verified through its live dashboard; the full suite and benchmark remain native-run evidence. Hosted CI results appear only after you push the repository to your account.
+Source: [benchmarks/results.json](benchmarks/results.json), [JUnit results](evidence/test-results.xml), and [verification notes](evidence/VERIFICATION.md). The Docker stack was started by the user and verified through its live dashboard; the full suite and benchmark remain native-run evidence. The [hosted CI run](https://github.com/Mukesh-edits/ChronosFlow/actions/runs/46581135759) passed the Python 3.12/3.13 test matrix and the Docker Compose smoke job.

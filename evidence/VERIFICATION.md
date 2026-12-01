@@ -39,7 +39,7 @@ The user-started stack was verified through nginx at `http://127.0.0.1:8081/`: T
 
 The agent's Docker CLI still receives named-pipe permission denied. The host-side build was initiated by the user; build logs were not collected. The complete 57-test suite, DLQ/chaos smoke tests and 1,000-job benchmark above were run in the native environment, not repeated in containers for this UI-only update. Only one normal demo workflow was submitted during this follow-up.
 
-The provided GitHub Actions pipeline includes a Compose build/boot and HTTP/SSE/DLQ/chaos smoke job through nginx on port 8081. Hosted CI has not been run or published from this environment. Python 3.12 remains covered by the configured CI matrix, rather than a local run.
+The provided GitHub Actions pipeline includes a Compose build/boot and HTTP/SSE/DLQ/chaos smoke job through nginx on port 8081. The [hosted run](https://github.com/Mukesh-edits/ChronosFlow/actions/runs/46581135759) passed on 1 December 2026 for commit `de5c2baffaf5be7757ba86caf5a386338ceb2d46`: both Python 3.12/3.13 verification jobs and the Docker Compose smoke job succeeded. Total duration was 1 minute 26 seconds. This adds Linux/container verification to the earlier native measurements; the 1,000-job benchmark was not repeated.
 
 The public repository is [Mukesh-edits/ChronosFlow](https://github.com/Mukesh-edits/ChronosFlow). Publication progress is recorded in [release-audit.json](release-audit.json). No public application deployment was created. Database HA, provider-side payment idempotency and long-duration production reliability are outside the verified claims.
 
@@ -62,3 +62,9 @@ Smoke and load commands intentionally kill a worker. Restore the fleet between r
 ## Publication screenshot check
 
 On 1 December 2026, the Docker dashboard on port 8081 showed three online workers and completed a fresh four-task workflow (`7af4e19c-882b`). Screenshots in `docs/screenshots/` show the real running application. No benchmark or full local test suite was repeated for this documentation update.
+
+## Published portfolio
+
+- [Repository](https://github.com/Mukesh-edits/ChronosFlow), public under Mukesh-edits and pinned on the GitHub profile.
+- [LinkedIn announcement](https://www.linkedin.com/posts/mukesh-kumar-35b04b344_distributedsystems-python-backenddevelopment-share-7533501009877352448-xD4y/), published with the dashboard image and featured on the profile.
+- Partner credit links to Monish-kumar-G-21. The collaborator invitation was sent and awaits acceptance.
