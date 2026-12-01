@@ -66,7 +66,7 @@ It launches separate OS processes, waits until the victim owns a real task, and 
 
 **10. What would you change before deploying this for a company?**
 
-Define the workload and SLO, profile admission/SQL contention, and capacity-test native Linux with persistence enabled. Add business-specific provider adapters, tenant isolation and authorization, quotas, database HA and backups, retention/partitioning, secret rotation and alerting. Disable public chaos access and terminate TLS. Run the provided Compose build/smoke workflow on the target host; The user-started Docker stack passed a live dashboard/DAG check; the full test suite and benchmark evidence were collected in the documented native environment.
+Define the workload and SLO, profile admission/SQL contention, and capacity-test native Linux with persistence enabled. Add business-specific provider adapters, tenant isolation and authorization, quotas, database HA and backups, retention/partitioning, secret rotation and alerting. Disable public chaos access and terminate TLS. Run the provided Compose build/smoke workflow on the target host. The Docker stack passed a live dashboard/DAG check; the full test suite and benchmark evidence were collected in the documented native environment.
 
 ## Measured evidence for interviews
 

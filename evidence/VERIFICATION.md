@@ -41,7 +41,7 @@ The agent's Docker CLI still receives named-pipe permission denied. The host-sid
 
 The provided GitHub Actions pipeline includes a Compose build/boot and HTTP/SSE/DLQ/chaos smoke job through nginx on port 8081. Hosted CI has not been run or published from this environment. Python 3.12 remains covered by the configured CI matrix, rather than a local run.
 
-No public deployment, GitHub repository or LinkedIn post was created. Database HA, provider-side payment idempotency and long-duration production reliability are outside the verified claims.
+The public repository is [Mukesh-edits/ChronosFlow](https://github.com/Mukesh-edits/ChronosFlow). Publication progress is recorded in [release-audit.json](release-audit.json). No public application deployment was created. Database HA, provider-side payment idempotency and long-duration production reliability are outside the verified claims.
 
 ## Recheck commands
 
@@ -58,3 +58,7 @@ python benchmarks/load_test.py --jobs 1000 --concurrency 1000
 ```
 
 Smoke and load commands intentionally kill a worker. Restore the fleet between runs. To regenerate documentation, first create a host-side JUnit report with the native `CF_TEST_DATABASE_URL` / `CF_TEST_REDIS_URL` settings, then run `python scripts/render_reports.py`. It refuses to publish success text when recorded tests or benchmark checks failed.
+
+## Publication screenshot check
+
+On 1 December 2026, the Docker dashboard on port 8081 showed three online workers and completed a fresh four-task workflow (`7af4e19c-882b`). Screenshots in `docs/screenshots/` show the real running application. No benchmark or full local test suite was repeated for this documentation update.

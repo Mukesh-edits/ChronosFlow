@@ -1,0 +1,36 @@
+{
+  "audited_at_utc": "2026-12-01T10:13:35.364978+05:30",
+  "tracked_files_before_release_assets": 62,
+  "junit": {
+    "tests": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "benchmark_jobs": 1000,
+  "duplicate_or_missing_effects": 0,
+  "source_credentials_scan": "No credential-like values found in tracked files",
+  "runtime_assets_and_env_excluded": true,
+  "scope": "Existing evidence audited; full suite and load test not repeated",
+  "pending": [
+    "Push source and documentation",
+    "Verify hosted CI",
+    "Publish LinkedIn post"
+  ],
+  "repository": "https://github.com/Mukesh-edits/ChronosFlow",
+  "repository_created": true,
+  "screenshot_check": {
+    "checked_at_utc": "2026-12-01T10:26:49.412205+05:30",
+    "online_workers": 3,
+    "workflow_id_prefix": "7af4e19c-882b",
+    "workflow_status": "succeeded",
+    "files": [
+      "docs/screenshots/overview.jpg",
+      "docs/screenshots/dashboard.jpg"
+    ]
+  },
+  "collaborator_invitation": {
+    "status": "sent_pending_acceptance",
+    "account": "Monish-kumar-G-21"
+  }
+}

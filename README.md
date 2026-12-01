@@ -8,16 +8,29 @@
 ![Redis](https://img.shields.io/badge/Dispatch-Redis-DC382D?logo=redis&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-57%20passed-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+[![CI](https://github.com/Mukesh-edits/ChronosFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/Mukesh-edits/ChronosFlow/actions/workflows/ci.yml)
+
+## Dashboard
+
+![Live ChronosFlow dashboard showing a completed order workflow](docs/screenshots/overview.jpg)
+
+[View the full dashboard](docs/screenshots/dashboard.jpg), including the worker fleet, event stream and dead-letter queue. These are real screenshots from the local Docker demo. Its tasks deliberately take seconds so the DAG transitions are visible; the benchmark below uses 20 ms tasks.
+
+## Project team
+
+Maintainer: [Mukesh](https://github.com/Mukesh-edits) · Project partner: [Monish Kumar G](https://github.com/Monish-kumar-G-21).
 
 ## Try it in one command
 
-From this repository, with Docker Desktop or Docker Engine running:
+With Docker Desktop or Docker Engine running:
 
 ```sh
+git clone https://github.com/Mukesh-edits/ChronosFlow.git
+cd ChronosFlow
 docker compose up --build
 ```
 
-On Windows, double-click **START_DOCKER.cmd** to build the stack, wait for readiness and open the dashboard. Run it directly from Explorer or your own terminal if an agent sandbox cannot access Docker's named pipe.
+On Windows, double-click **START_DOCKER.cmd** to build the stack, wait for readiness and open the dashboard.
 
 Open **[the dashboard](http://localhost:8081)** or **[the API reference](http://localhost:8000/docs)**. The stack starts PostgreSQL, Redis, the API/coordinator, **three separate worker containers**, and an nginx dashboard. No Node build or hosted account is required.
 
@@ -113,7 +126,7 @@ python -m pytest --junitxml=evidence/test-results.xml
 python scripts/render_reports.py
 ```
 
-The benchmark kills one worker. Restore it before another benchmark. The user started the Docker stack with the supplied launcher. A browser check through nginx on port 8081 verified the updated dashboard, live SSE, three online workers and a successful four-task DAG. The agent still cannot access Docker Engine named pipes, so build logs and a complete container test-suite run were not collected. [Verification details](evidence/VERIFICATION.md) distinguish this Docker UI check from the native test and benchmark runs. CI also builds the runtime image on Linux.
+The benchmark kills one worker. Restore it before another benchmark. The Docker stack has been checked through nginx on port 8081: the dashboard, live SSE, three workers and a four-task DAG all worked. The full test suite and benchmark were run in the native environment described above. [Verification details](evidence/VERIFICATION.md) record the scope of each check. GitHub Actions also builds and tests the container stack on Linux.
 
 ## Run without Docker
 

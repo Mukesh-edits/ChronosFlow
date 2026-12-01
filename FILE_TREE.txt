@@ -33,9 +33,14 @@ chronosflow/
 |   |-- nginx.conf
 |   |-- styles.css
 |   `-- theme.css
+|-- docs/
+|   `-- screenshots/
+|       |-- dashboard.jpg
+|       `-- overview.jpg
 |-- evidence/
 |   |-- final-checks.json
 |   |-- http-smoke.json
+|   |-- release-audit.json
 |   |-- test-results.xml
 |   |-- ui-verification.json
 |   |-- VERIFICATION.md
@@ -73,4 +78,4 @@ chronosflow/
 |-- START_DOCKER.cmd
 `-- THIRD_PARTY_NOTICES.txt
 
-62 deliverable files. Git metadata, caches and runtime data are excluded.
+65 deliverable files. Git metadata, caches and runtime data are excluded.
